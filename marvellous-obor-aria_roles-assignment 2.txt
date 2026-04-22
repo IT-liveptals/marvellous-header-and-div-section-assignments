@@ -1,0 +1,113 @@
+In HTML, <div> and <section> are both blocklevel elements used to group content, but they differ significantly in their semantic meaning and recommended usage. 
+
+<div> (Content Division)
+   The <div> tag is a generic container for flow content. 
+
+   Semantic Meaning: It has no inherent meaning. 
+It does not tell the browser or search engines anything about the content inside it.
+
+Primary Use: Use it as a "last resort" for styling purposes (via CSS) or grouping elements for JavaScript manipulation.
+Example: A wrapper used only to apply a background color or a specific layout like Flexbox. 
+
+
+<section> (Semantic Section)
+   The <section> tag represents a standalone thematic grouping of content. 
+
+   Semantic Meaning: It indicates that the enclosed content is thematically related.
+
+Primary Use: Use it to divide a document into logical chapters, tabbed pages, 
+or specific regions like "Introduction," "News," or "Contact".
+
+Best Practice: A <section> should almost always include a heading (h1–h6) to identify its purpose for accessibility and SEO.
+
+
+Question 2:
+ARIA roles (Accessible Rich Internet Applications) 
+exist to make your UI understandable to assistive technologies—especially 
+screen readers—when native HTML alone isn’t enough.
+
+ Purpose of ARIA roles
+
+1. Expose meaning (semantics)
+    Tell assistive tech what something is
+    Example: `role="button"` on a clickable `<div>`
+
+2. Describe behavior
+    Communicate how an element behaves (tab, dialog, menu, etc.)
+
+3. Improve navigation
+    Landmarks like `role="navigation"` or `role="main"` help users jump around quickly
+
+4. Fill gaps in HTML
+    When native elements don’t cover a custom UI pattern
+
+
+ When ARIA IS needed
+
+ 1. Custom components (very common in React/Next.js)
+
+If you build a button with a `<div>`:
+```html
+<div role="button" tabindex="0">Click</div>
+```
+You must:
+ add `role="button"`
+ add keyboard support (Enter/Space)
+
+
+ 2. Complex UI patterns
+
+Native HTML doesn’t provide full semantics for things like:
+ Tabs
+ Modals (dialogs)
+ Dropdown menus
+ Accordions
+Example (tab):
+```html
+<div role="tablist">
+  <button role="tab" ariaselected="true">Tab 1</button>
+  <button role="tab">Tab 2</button>
+</div>
+```
+
+
+ 3. Dynamic state (very important)
+
+ARIA communicates UI changes:
+```html
+<button ariaexpanded="false">Menu</button>
+```
+When opened:
+```html
+<button ariaexpanded="true">Menu</button>
+```
+Screen readers now understand the state
+
+
+
+ 4. Labelling & relationships
+
+When labels aren’t obvious:
+```html
+<input type="text" arialabel="Search tutors">
+```
+
+Or better:
+```html
+<h2 id="title">Book Tutor</h2>
+<section arialabelledby="title">
+```
+
+ 5. Hiding or exposing content
+```html
+<div ariahidden="true">Decorative icon</div>
+```
+
+Realworld mental model
+ HTML = structure
+ARIA = extra accessibility layer
+
+You’ll need ARIA mainly for:
+booking modals → `role="dialog"`
+dropdown filters → `ariaexpanded`
+tutor tabs/categories → `role="tab"`
